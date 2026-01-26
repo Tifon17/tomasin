@@ -4,6 +4,7 @@ const app = express()
 const bodyParser = require("body-parser")
 const rutacoches = require("./routes/coche.routes")
 const rutaUsuarios = require("./routes/usuario.routes")
+const rutaVentas = require("./routes/venta.routes")
 
 
 //Middleware
@@ -11,6 +12,7 @@ app.use(express.json())
 app.use(bodyParser.urlencoded({extended:true}))
 app.use("/api/coches", rutacoches)
 app.use("/api/usuarios", rutaUsuarios)
+app.use("/api/ventas", rutaVentas)
 
 
 app.get("/saludo", (req,res) =>{

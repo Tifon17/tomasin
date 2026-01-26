@@ -6,6 +6,21 @@ const usuarios = require("../bbdd/usuarios.bbdd")
 
 class UsuarioController{
 
+    async registro(req,res){
+        try{
+            const usuarios = req.body;
+            const usuarioNuevo = new udao(usuario);
+            const result = await usuarioNuevo.save();
+            return res.status(200).send(result)
+        }
+        catch(err){
+            console.error("Error en registro", err)
+            res.status(500).json({mensaje: "error interno "})
+        
+        }
+
+    }
+
     async findByUsernameAndPassword(req,res){
         const result = await udao.findOne({username: req.body.username, password: req.body.password});
         if(!result){

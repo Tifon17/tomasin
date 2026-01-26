@@ -3,16 +3,16 @@ const mongoose = require("mongoose")
 const cocheSchema = new mongoose.Schema({
     marca: {
         type: String,
-        require: true
+        required: true
     },
     modelo: {
         type: String,
-        require: true
+        required: true
     },
     precio: Number,
     anio: {
         type: Number,
-        require: true, 
+        required: true, 
         min: 2000
     },
 
